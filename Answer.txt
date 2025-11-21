@@ -1,0 +1,46 @@
+a) Error Handling — How I plan to deal with failed API calls
+
+When I call a supplier API, things can go wrong—maybe the server is down, the internet is
+slow, or the data returned is not what I expected. So my first priority is to make sure my
+app doesn’t break when these issues happen. I will wrap my API calls inside a try/catch
+block so any kind of failure is caught safely. I’ll also check the response status code to
+confirm the API really responded with a successful result. If not, I’ll show a clear error
+message to the user instead of confusing technical errors. On top of that, I’ll verify the
+data structure before using it so even if the API sends unexpected or incomplete data, my
+app handles it without crashing. Overall, the idea is to make the app stable and friendly,
+even when the API is not
+
+
+b) Rate Limiting — How I avoid hitting the API too many times
+
+Most suppliers limit how many requests we can send in a short time, so I have to be
+careful not to overload their system. To handle this, I will introduce a small delay
+between calls so I don’t exceed their limit. If the API ever responds with a “too many
+requests” message, I will pause and retry after waiting for the recommended time. Also, I
+won’t call the API repeatedly if the same data is already available—I can reuse (cache)
+the previous result. And if the user clicks a button too quickly, I’ll add throttling or
+debouncing so only the necessary requests are sent. This way, I keep things efficient and
+avoid getting blocked by the supplier.
+
+
+c) Logging & Monitoring — What I will track and why
+
+To understand how the system behaves and to make debugging easier, I will log important
+details about every API call. This includes which URL was called, how long the request
+took, and whether it succeeded or failed. If something goes wrong, I’ll also log error
+messages so I can quickly identify the cause. During development, simple console logs are
+enough, but in a real production system I would use proper monitoring tools like Sentry
+Datadog, or CloudWatch. These help track errors over time, alert me if a high number of
+failures suddenly occurs, and generally make the entire system much easier to maintain.
+
+
+d) Data Mapping — How I convert supplier API data into my own format
+
+Different APIs name their fields differently, so I can’t use their data directly. For
+example, the supplier might call something click_id while my system expects
+supplierClickId. To handle this, I will create a mapping function that takes each record
+from the supplier and converts it into the exact structure that my database needs. Before
+saving anything, I will also check if all important fields exist and have valid values. If
+something is missing, I will assign a safe default so nothing breaks later. This approach
+keeps my internal database clean, organized, and consistent, no matter how the supplier
+formats their API.
